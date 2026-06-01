@@ -9,6 +9,7 @@ import '../ui/pages/welcome_page.dart';
 import '../ui/pages/login_page.dart';
 import '../ui/pages/signup_page.dart';
 import '../ui/pages/help_center_page.dart';
+import '../ui/pages/splash_page.dart';
 import '../ui/shell/app_shell.dart';
 import '../logic/auth/auth_bloc.dart';
 
@@ -17,9 +18,13 @@ class AppRouter {
   
   static GoRouter router(AuthBloc authBloc) => GoRouter(
     navigatorKey: _rootNavigatorKey,
-    initialLocation: '/',
+    initialLocation: '/splash',
     refreshListenable: _BlocRefreshListenable(authBloc),
     routes: [
+      GoRoute(
+        path: '/splash',
+        builder: (context, state) => const SplashPage(),
+      ),
       GoRoute(
         path: '/welcome',
         builder: (context, state) => const WelcomePage(),
