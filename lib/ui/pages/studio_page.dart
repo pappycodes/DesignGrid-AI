@@ -29,11 +29,36 @@ class _StudioPageState extends State<StudioPage> {
   bool _hasReferenceImage = false;
 
   final List<Map<String, dynamic>> _presets = [
-    {'name': 'Business Cards', 'ratio': '3.5:2', 'icon': Icons.contact_mail_outlined},
-    {'name': 'Event Invites', 'ratio': '5:7', 'icon': Icons.event_note_outlined},
-    {'name': 'Promo Posters', 'ratio': '4:5', 'icon': Icons.campaign_outlined},
-    {'name': 'Web Banners', 'ratio': '16:9', 'icon': Icons.web_outlined},
-    {'name': 'Greeting Cards', 'ratio': '9:0', 'icon': Icons.card_giftcard_outlined},
+    {
+      'name': 'Business Cards', 
+      'ratio': '3.5:2', 
+      'icon': Icons.contact_mail_outlined,
+      'preview': 'assets/templates/previews/business_card.png'
+    },
+    {
+      'name': 'Event Invites', 
+      'ratio': '5:7', 
+      'icon': Icons.event_note_outlined,
+      'preview': 'assets/templates/previews/event_invite.png'
+    },
+    {
+      'name': 'Promo Posters', 
+      'ratio': '4:5', 
+      'icon': Icons.campaign_outlined,
+      'preview': 'assets/templates/previews/promo_poster.png'
+    },
+    {
+      'name': 'Web Banners', 
+      'ratio': '16:9', 
+      'icon': Icons.web_outlined,
+      'preview': 'assets/templates/previews/web_banner.png'
+    },
+    {
+      'name': 'Greeting Cards', 
+      'ratio': '9:0', 
+      'icon': Icons.card_giftcard_outlined,
+      'preview': 'assets/templates/previews/greeting_card.png'
+    },
   ];
 
   @override
@@ -208,8 +233,8 @@ class _StudioPageState extends State<StudioPage> {
                 children: [
                   ClipRRect(
                     borderRadius: BorderRadius.circular(16),
-                    child: Image.network(
-                      'https://placeholder.com/600x200',
+                    child: Image.asset(
+                      'assets/templates/inspiration/sample_ref.jpg',
                       width: double.infinity,
                       fit: BoxFit.cover,
                     ),
@@ -326,7 +351,7 @@ class _StudioPageState extends State<StudioPage> {
             color: Colors.grey.withOpacity(0.3),
             borderRadius: BorderRadius.circular(8),
             image: const DecorationImage(
-              image: NetworkImage('https://placeholder.com/120x90'),
+              image: AssetImage('assets/templates/styles/sample_layer.png'),
               fit: BoxFit.cover,
             ),
           ),

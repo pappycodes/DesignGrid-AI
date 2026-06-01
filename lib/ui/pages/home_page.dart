@@ -23,15 +23,15 @@ class _HomePageState extends State<HomePage> {
   final List<Map<String, String>> _projects = [
     {
       'title': 'Luxury Floral wedding Invitation',
-      'image': 'https://placeholder.com/600x400',
+      'image': 'assets/templates/inspiration/wedding_invitation.jpg',
     },
     {
       'title': 'Retro neo poster',
-      'image': 'https://placeholder.com/600x400',
+      'image': 'assets/templates/inspiration/retro_poster.jpg',
     },
     {
       'title': 'Minimal corporate business card',
-      'image': 'https://placeholder.com/600x400',
+      'image': 'assets/templates/inspiration/business_card_mockup.jpg',
     },
   ];
 
@@ -64,7 +64,6 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        bottom: false,
         child: SingleChildScrollView(
           physics: const BouncingScrollPhysics(),
           child: Column(
@@ -173,7 +172,6 @@ class _HomePageState extends State<HomePage> {
                 value = _pageController.page! - index;
                 value = (1 - (value.abs() * 0.3)).clamp(0.0, 1.0);
               } else {
-                // Handle initial build where page is not yet available
                 value = index == 0 ? 1.0 : 0.7;
               }
 
@@ -197,6 +195,12 @@ class _HomePageState extends State<HomePage> {
                       borderRadius: BorderRadius.circular(24),
                       child: Stack(
                         children: [
+                          Positioned.fill(
+                            child: Image.asset(
+                              _projects[index]['image']!,
+                              fit: BoxFit.cover,
+                            ),
+                          ),
                           Positioned.fill(
                             child: Container(
                               decoration: BoxDecoration(

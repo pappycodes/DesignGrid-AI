@@ -113,6 +113,8 @@ class _ProjectCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bool isAsset = project.previewUrl.startsWith('assets/');
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -123,7 +125,9 @@ class _ProjectCard extends StatelessWidget {
               borderRadius: BorderRadius.circular(16),
               image: project.previewUrl.isNotEmpty
                   ? DecorationImage(
-                      image: NetworkImage(project.previewUrl),
+                      image: isAsset 
+                          ? AssetImage(project.previewUrl) as ImageProvider
+                          : NetworkImage(project.previewUrl),
                       fit: BoxFit.cover,
                       opacity: 0.6,
                     )
