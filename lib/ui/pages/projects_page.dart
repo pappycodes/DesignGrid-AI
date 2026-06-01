@@ -5,6 +5,7 @@ import '../../logic/projects/projects_bloc.dart';
 import '../../logic/projects/projects_event.dart';
 import '../../logic/projects/projects_state.dart';
 import '../../data/models/project.dart';
+import '../../ui/widgets/app_warning_box.dart';
 
 class ProjectsPage extends StatefulWidget {
   const ProjectsPage({super.key});
@@ -51,12 +52,23 @@ class _ProjectsPageState extends State<ProjectsPage> with SingleTickerProviderSt
               ],
             ),
           ),
-          body: TabBarView(
-            controller: _tabController,
+          body: Column(
             children: [
-              _buildProjectGrid(state.projects),
-              _buildProjectGrid(state.saved),
-              _buildProjectGrid(state.drafts),
+              if (state.errorMessage != null)
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+                  child: AppWarningBox(message: state.errorMessage!),
+                ),
+              Expanded(
+                child: TabBarView(
+                  controller: _tabController,
+                  children: [
+                    _buildProjectGrid(state.projects),
+                    _buildProjectGrid(state.saved),
+                    _buildProjectGrid(state.drafts),
+                  ],
+                ),
+              ),
             ],
           ),
         );

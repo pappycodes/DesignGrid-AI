@@ -19,7 +19,6 @@ class AuthBloc extends Bloc<AuthEvent, local.AuthState> {
         _auth = firebaseAuth ?? FirebaseAuth.instance,
         super(const local.AuthState()) {
     
-    // Listen to real-time auth changes from Firebase
     _authSubscription = _auth.authStateChanges().listen((user) {
       add(AuthStateChangedEvent(user != null));
     });
@@ -61,9 +60,19 @@ class AuthBloc extends Bloc<AuthEvent, local.AuthState> {
           password: event.password,
         );
       } on FirebaseAuthException catch (e) {
-        emit(state.copyWith(isLoading: false, errorMessage: e.message));
+        String msg = 'Authentication failed. ';
+        if (e.code == 'user-not-found') {
+          msg += 'Definition: Account not found. Fix: Please check your email or sign up.';
+        } else if (e.code == 'wrong-password') {
+          msg += 'Definition: Invalid credentials. Fix: Verify your password or reset it.';
+        } else if (e.code == 'network-request-failed') {
+          msg += 'Definition: Connectivity issue. Fix: Please check your internet connection.';
+        } else {
+          msg += 'Definition: ${e.message}. Fix: Please try again later.';
+        }
+        emit(state.copyWith(isLoading: false, errorMessage: msg));
       } catch (e) {
-        emit(state.copyWith(isLoading: false, errorMessage: 'An unexpected error occurred.'));
+        emit(state.copyWith(isLoading: false, errorMessage: 'An unexpected error occurred. Definition: System anomaly. Fix: Restart the app.'));
       }
     });
 
@@ -83,9 +92,17 @@ class AuthBloc extends Bloc<AuthEvent, local.AuthState> {
           await credential.user!.updateDisplayName(event.name);
         }
       } on FirebaseAuthException catch (e) {
-        emit(state.copyWith(isLoading: false, errorMessage: e.message));
+        String msg = 'Sign up failed. ';
+        if (e.code == 'email-already-in-use') {
+          msg += 'Definition: Account exists. Fix: Use a different email or sign in.';
+        } else if (e.code == 'weak-password') {
+          msg += 'Definition: Password too simple. Fix: Use at least 6 characters with numbers.';
+        } else {
+          msg += 'Definition: ${e.message}. Fix: Ensure your information is correct.';
+        }
+        emit(state.copyWith(isLoading: false, errorMessage: msg));
       } catch (e) {
-        emit(state.copyWith(isLoading: false, errorMessage: 'Could not create account.'));
+        emit(state.copyWith(isLoading: false, errorMessage: 'Could not create account. Definition: Server rejection. Fix: Verify details and retry.'));
       }
     });
 
@@ -99,9 +116,15 @@ class AuthBloc extends Bloc<AuthEvent, local.AuthState> {
           isLoading: false,
         ));
       } on FirebaseAuthException catch (e) {
-        emit(state.copyWith(isLoading: false, errorMessage: e.message));
+        String msg = 'Deletion blocked. ';
+        if (e.code == 'requires-recent-login') {
+          msg += 'Definition: Security barrier. Fix: Sign out and sign in again before deleting.';
+        } else {
+          msg += 'Definition: ${e.message}. Fix: Contact support if this persists.';
+        }
+        emit(state.copyWith(isLoading: false, errorMessage: msg));
       } catch (e) {
-        emit(state.copyWith(isLoading: false, errorMessage: 'Could not delete account.'));
+        emit(state.copyWith(isLoading: false, errorMessage: 'Could not delete account. Definition: API error. Fix: Check session status.'));
       }
     });
 
@@ -111,9 +134,15 @@ class AuthBloc extends Bloc<AuthEvent, local.AuthState> {
         await _auth.currentUser?.updatePassword(event.newPassword);
         emit(state.copyWith(isLoading: false));
       } on FirebaseAuthException catch (e) {
-        emit(state.copyWith(isLoading: false, errorMessage: e.message));
+        String msg = 'Update failed. ';
+        if (e.code == 'requires-recent-login') {
+          msg += 'Definition: Security barrier. Fix: Re-authenticate to update your password.';
+        } else {
+          msg += 'Definition: ${e.message}. Fix: Try a more secure password.';
+        }
+        emit(state.copyWith(isLoading: false, errorMessage: msg));
       } catch (e) {
-        emit(state.copyWith(isLoading: false, errorMessage: 'Could not update password.'));
+        emit(state.copyWith(isLoading: false, errorMessage: 'Could not update password. Definition: Session error. Fix: Sign in again.'));
       }
     });
   }

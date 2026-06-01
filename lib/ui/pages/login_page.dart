@@ -6,6 +6,7 @@ import '../../logic/auth/auth_bloc.dart';
 import '../../logic/auth/auth_event.dart';
 import '../../logic/auth/auth_state.dart';
 import '../widgets/app_logo.dart';
+import '../widgets/app_warning_box.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -32,15 +33,6 @@ class _LoginPageState extends State<LoginPage> {
         if (state.isAuthenticated) {
           context.go('/');
         }
-        if (state.errorMessage != null) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(state.errorMessage!),
-              backgroundColor: AppColors.error,
-            ),
-          );
-          context.read<AuthBloc>().add(ClearErrorEvent());
-        }
       },
       child: Scaffold(
         appBar: AppBar(
@@ -57,6 +49,12 @@ class _LoginPageState extends State<LoginPage> {
                   children: [
                     const Center(child: AppLogo(size: 60)),
                     const SizedBox(height: 48),
+                    if (state.errorMessage != null)
+                      AppWarningBox(
+                        message: state.errorMessage!,
+                        onAction: () => context.read<AuthBloc>().add(ClearErrorEvent()),
+                        actionLabel: 'Dismiss',
+                      ),
                     const Text(
                       'Welcome Back',
                       style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),

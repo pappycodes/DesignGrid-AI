@@ -17,7 +17,7 @@ class ProjectsBloc extends Bloc<ProjectsEvent, ProjectsState> {
         return;
       }
 
-      emit(state.copyWith(isLoading: true));
+      emit(state.copyWith(isLoading: true, errorMessage: null));
       
       try {
         final snapshot = await _firestore
@@ -39,12 +39,15 @@ class ProjectsBloc extends Bloc<ProjectsEvent, ProjectsState> {
         
         emit(state.copyWith(
           projects: projects,
-          saved: projects.take(1).toList(), // Example logic
+          saved: projects.take(1).toList(), 
           drafts: projects.skip(1).toList(),
           isLoading: false,
         ));
       } catch (e) {
-        emit(state.copyWith(isLoading: false));
+        emit(state.copyWith(
+          isLoading: false, 
+          errorMessage: 'Failed to load projects. Definition: Cloud sync error. Fix: Check your internet connection.'
+        ));
       }
     });
 
@@ -64,17 +67,25 @@ class ProjectsBloc extends Bloc<ProjectsEvent, ProjectsState> {
     });
 
     on<DeleteProjectEvent>((event, emit) async {
+      emit(state.copyWith(errorMessage: null));
       try {
         await _firestore.collection('projects').doc(event.projectId).delete();
-        add(LoadProjectsEvent()); // Refresh list
+        add(LoadProjectsEvent()); 
       } catch (e) {
-        // Handle error
+        emit(state.copyWith(
+          errorMessage: 'Failed to delete project. Definition: Database write restricted. Fix: Ensure you are logged in and have permissions.'
+        ));
       }
     });
 
     on<SaveProjectEvent>((event, emit) async {
       final user = _auth.currentUser;
-      if (user == null) return;
+      if (user == null) {
+        emit(state.copyWith(errorMessage: 'Authentication required. Definition: User not logged in. Fix: Please sign in to save designs.'));
+        return;
+      }
+
+      emit(state.copyWith(isLoading: true, errorMessage: null));
 
       try {
         await _firestore.collection('projects').add({
@@ -82,12 +93,15 @@ class ProjectsBloc extends Bloc<ProjectsEvent, ProjectsState> {
           'title': event.title,
           'type': event.type,
           'layers': event.layers,
-          'preview_url': '', // Could be updated later with storage
+          'preview_url': '', 
           'created_at': FieldValue.serverTimestamp(),
         });
-        add(LoadProjectsEvent()); // Refresh the list after saving
+        add(LoadProjectsEvent()); 
       } catch (e) {
-        // Handle error
+        emit(state.copyWith(
+          isLoading: false,
+          errorMessage: 'Failed to save design. Definition: Firestore quota or offline error. Fix: Check your storage limits or network.'
+        ));
       }
     });
   }

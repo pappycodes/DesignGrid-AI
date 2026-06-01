@@ -14,6 +14,7 @@ import '../../logic/auth/auth_bloc.dart';
 import '../../logic/auth/auth_event.dart';
 import '../../logic/auth/auth_state.dart';
 import '../../data/models/canvas_layer.dart';
+import '../../ui/widgets/app_warning_box.dart';
 
 class StudioPage extends StatefulWidget {
   const StudioPage({super.key});
@@ -159,6 +160,17 @@ class _StudioPageState extends State<StudioPage> {
                 const SizedBox(height: 12),
                 _buildAiPromptSection(),
                 const SizedBox(height: 24),
+                // AI Error Feedback
+                BlocBuilder<AuthBloc, AuthState>(
+                  builder: (context, authState) {
+                    if (authState.apiKey == null || authState.apiKey!.isEmpty) {
+                      return const AppWarningBox(
+                        message: 'Gemini API Key missing. Definition: AI features restricted. Fix: Tap the key icon above to set your key.',
+                      );
+                    }
+                    return const SizedBox.shrink();
+                  },
+                ),
                 const Text('4. Preview', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
                 const SizedBox(height: 12),
                 _buildCanvas(state.layers),
