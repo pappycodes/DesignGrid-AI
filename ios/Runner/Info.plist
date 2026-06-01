@@ -55,6 +55,8 @@
 	<string>DesignGrid.AI needs camera access to capture photos for your designs.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>DesignGrid.AI needs photo library access to import images for your designs.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>DesignGrid.AI needs permission to save generated designs to your gallery.</string>
 	<key>UIMainStoryboardFile</key>
 	<string>Main</string>
 	<key>UISupportedInterfaceOrientations</key>

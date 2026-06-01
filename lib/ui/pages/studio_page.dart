@@ -3,6 +3,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:screenshot/screenshot.dart';
+import 'package:gal/gal.dart';
+import 'dart:io';
 import 'dart:math' as math;
 import '../../core/theme/app_colors.dart';
 import '../../logic/canvas/canvas_bloc.dart';
@@ -26,7 +30,9 @@ class StudioPage extends StatefulWidget {
 class _StudioPageState extends State<StudioPage> {
   String _selectedPreset = 'Business Cards';
   final TextEditingController _promptController = TextEditingController();
-  bool _hasReferenceImage = false;
+  File? _referenceImage;
+  final ImagePicker _picker = ImagePicker();
+  final ScreenshotController _screenshotController = ScreenshotController();
 
   final List<Map<String, dynamic>> _presets = [
     {
@@ -65,6 +71,41 @@ class _StudioPageState extends State<StudioPage> {
   void dispose() {
     _promptController.dispose();
     super.dispose();
+  }
+
+  Future<void> _pickReferenceImage() async {
+    try {
+      final XFile? pickedFile = await _picker.pickImage(source: ImageSource.gallery);
+      if (pickedFile != null) {
+        setState(() {
+          _referenceImage = File(pickedFile.path);
+        });
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Reference image uploaded successfully!')),
+        );
+      }
+    } catch (e) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Error picking image: $e')),
+      );
+    }
+  }
+
+  Future<void> _downloadDesign() async {
+    try {
+      final image = await _screenshotController.capture();
+      if (image != null) {
+        // Save to gallery
+        await Gal.putImageBytes(image);
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Design saved to your Gallery! 🎨')),
+        );
+      }
+    } catch (e) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Failed to save image: $e')),
+      );
+    }
   }
 
   Future<void> _showApiKeyDialog() async {
@@ -234,9 +275,23 @@ class _StudioPageState extends State<StudioPage> {
                     return const SizedBox.shrink();
                   },
                 ),
-                const Text(
-                  '4. Preview',
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Text(
+                      '4. Preview',
+                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                    ),
+                    if (state.layers.isNotEmpty)
+                      TextButton.icon(
+                        onPressed: _downloadDesign,
+                        icon: const Icon(Icons.download_rounded, color: AppColors.primaryAmber, size: 18),
+                        label: const Text(
+                          'Download',
+                          style: TextStyle(color: AppColors.primaryAmber, fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                  ],
                 ),
                 const SizedBox(height: 12),
                 _buildCanvas(state.layers),
@@ -251,16 +306,7 @@ class _StudioPageState extends State<StudioPage> {
 
   Widget _buildImageUploadSection() {
     return GestureDetector(
-      onTap: () {
-        setState(() => _hasReferenceImage = !_hasReferenceImage);
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              _hasReferenceImage ? 'Image uploaded!' : 'Image removed.',
-            ),
-          ),
-        );
-      },
+      onTap: _pickReferenceImage,
       child: Container(
         height: 100,
         width: double.infinity,
@@ -268,108 +314,108 @@ class _StudioPageState extends State<StudioPage> {
           color: AppColors.surface,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: _hasReferenceImage
+            color: _referenceImage != null
                 ? AppColors.primaryAmber
                 : Colors.white.withValues(alpha: 0.1),
             style: BorderStyle.solid,
             width: 1,
           ),
         ),
-        child: _hasReferenceImage
+        child: _referenceImage != null
             ? Stack(
                 children: [
                   ClipRRect(
                     borderRadius: BorderRadius.circular(16),
-                    child: Image.asset(
-                      'assets/templates/inspiration/sample_ref.jpg',
+                    child: Image.file(
+                      _referenceImage!,
                       width: double.infinity,
                       fit: BoxFit.cover,
-                      errorBuilder: (context, error, stackTrace) =>
-                          _buildPlaceholder(),
                     ),
                   ),
                   Positioned(
                     right: 8,
                     top: 8,
-                    child: Container(
-                      padding: const EdgeInsets.all(4),
-                      decoration: const BoxDecoration(
-                        color: Colors.black54,
-                        shape: BoxShape.circle,
-                      ),
-                      child: const Icon(
-                        Icons.refresh,
-                        color: Colors.white,
-                        size: 16,
+                    child: GestureDetector(
+                      onTap: () => setState(() => _referenceImage = null),
+                      child: Container(
+                        padding: const EdgeInsets.all(4),
+                        decoration: const BoxDecoration(
+                          color: Colors.black54,
+                          shape: BoxShape.circle,
+                        ),
+                        child: const Icon(
+                          Icons.close,
+                          color: Colors.white,
+                          size: 16,
+                        ),
                       ),
                     ),
                   ),
                 ],
               )
-            : _buildPlaceholder(),
+            : Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    Icons.add_photo_alternate_outlined,
+                    color: AppColors.textSecondary,
+                    size: 32,
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    'Tap to upload reference image',
+                    style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
+                  ),
+                ],
+              ),
       ),
-    );
-  }
-
-  Widget _buildPlaceholder() {
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Icon(
-          Icons.add_photo_alternate_outlined,
-          color: AppColors.textSecondary,
-          size: 32,
-        ),
-        const SizedBox(height: 8),
-        Text(
-          'Tap to upload reference image',
-          style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
-        ),
-      ],
     );
   }
 
   Widget _buildCanvas(List<CanvasLayer> layers) {
-    return Container(
-      height: 400,
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.05)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.1),
-            blurRadius: 20,
-            offset: const Offset(0, 10),
-          ),
-        ],
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(24),
-        child: Stack(
-          children: [
-            if (layers.isEmpty)
-              Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(
-                      Icons.auto_awesome_outlined,
-                      color: AppColors.primaryAmber.withValues(alpha: 0.2),
-                      size: 64,
-                    ),
-                    const SizedBox(height: 16),
-                    Text(
-                      'Your AI design will appear here',
-                      style: TextStyle(
-                        color: AppColors.textSecondary.withValues(alpha: 0.5),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ...layers.map((layer) => _buildLayer(layer)),
+    return Screenshot(
+      controller: _screenshotController,
+      child: Container(
+        height: 400,
+        decoration: BoxDecoration(
+          color: AppColors.surface,
+          borderRadius: BorderRadius.circular(24),
+          border: Border.all(color: Colors.white.withValues(alpha: 0.05)),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.1),
+              blurRadius: 20,
+              offset: const Offset(0, 10),
+            ),
           ],
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(24),
+          child: Stack(
+            children: [
+              if (layers.isEmpty)
+                Center(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        Icons.auto_awesome_outlined,
+                        color: AppColors.primaryAmber.withValues(alpha: 0.2),
+                        size: 64,
+                      ),
+                      const SizedBox(height: 16),
+                      Text(
+                        'Your AI design will appear here',
+                        style: TextStyle(
+                          color: AppColors.textSecondary.withValues(alpha: 0.5),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ...layers.map((layer) => _buildLayer(layer)),
+            ],
+          ),
         ),
       ),
     );
