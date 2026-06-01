@@ -22,7 +22,10 @@ class ProfilePage extends StatelessWidget {
         }
         if (state.errorMessage != null) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(state.errorMessage!), backgroundColor: AppColors.error),
+            SnackBar(
+              content: Text(state.errorMessage!),
+              backgroundColor: AppColors.error,
+            ),
           );
         }
       },
@@ -38,7 +41,10 @@ class ProfilePage extends StatelessWidget {
                 padding: EdgeInsets.only(right: 24),
                 child: Text(
                   'Account Settings',
-                  style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
+                  style: TextStyle(
+                    color: AppColors.textSecondary,
+                    fontSize: 12,
+                  ),
                 ),
               ),
             ),
@@ -88,7 +94,7 @@ class ProfilePage extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.white.withOpacity(0.05)),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.05)),
       ),
       child: Column(
         children: [
@@ -97,7 +103,7 @@ class ProfilePage extends StatelessWidget {
           _buildInfoRow('Name', user?.displayName ?? 'N/A'),
           _buildDivider(),
           _buildActionRow(
-            'Change Password', 
+            'Change Password',
             hasSwitch: false,
             onTap: () => _showChangePasswordDialog(context),
           ),
@@ -112,7 +118,7 @@ class ProfilePage extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.white.withOpacity(0.05)),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.05)),
       ),
       child: Row(
         children: [
@@ -122,7 +128,7 @@ class ProfilePage extends StatelessWidget {
                 context.read<AuthBloc>().add(SignOutEvent());
               },
               style: OutlinedButton.styleFrom(
-                side: BorderSide(color: Colors.white.withOpacity(0.1)),
+                side: BorderSide(color: Colors.white.withValues(alpha: 0.1)),
                 padding: const EdgeInsets.symmetric(vertical: 16),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),
@@ -142,23 +148,33 @@ class ProfilePage extends StatelessWidget {
                   context: context,
                   builder: (context) => AlertDialog(
                     title: const Text('Delete Account'),
-                    content: const Text('Are you sure you want to permanently delete your account and all design data? This action cannot be undone.'),
+                    content: const Text(
+                      'Are you sure you want to permanently delete your account and all design data? This action cannot be undone.',
+                    ),
                     actions: [
-                      TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+                      TextButton(
+                        onPressed: () => Navigator.pop(context),
+                        child: const Text('Cancel'),
+                      ),
                       ElevatedButton(
                         onPressed: () {
                           context.read<AuthBloc>().add(DeleteAccountEvent());
                           Navigator.pop(context);
                         },
-                        style: ElevatedButton.styleFrom(backgroundColor: AppColors.error),
-                        child: const Text('Delete', style: TextStyle(color: Colors.white)),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: AppColors.error,
+                        ),
+                        child: const Text(
+                          'Delete',
+                          style: TextStyle(color: Colors.white),
+                        ),
                       ),
                     ],
                   ),
                 );
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.error.withOpacity(0.15),
+                backgroundColor: AppColors.error.withValues(alpha: 0.15),
                 foregroundColor: AppColors.error,
                 padding: const EdgeInsets.symmetric(vertical: 16),
                 elevation: 0,
@@ -183,7 +199,7 @@ class ProfilePage extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.white.withOpacity(0.05)),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.05)),
       ),
       child: Column(
         children: [
@@ -265,7 +281,7 @@ class ProfilePage extends StatelessWidget {
     return Divider(
       height: 1,
       thickness: 1,
-      color: Colors.white.withOpacity(0.05),
+      color: Colors.white.withValues(alpha: 0.05),
       indent: 20,
       endIndent: 20,
     );
@@ -286,18 +302,25 @@ class ProfilePage extends StatelessWidget {
           ),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Cancel'),
+          ),
           ElevatedButton(
             onPressed: () {
               if (controller.text.length >= 6) {
-                context.read<AuthBloc>().add(ChangePasswordEvent(controller.text));
+                context.read<AuthBloc>().add(
+                  ChangePasswordEvent(controller.text),
+                );
                 Navigator.pop(context);
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(content: Text('Password update requested.')),
                 );
               } else {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Password must be at least 6 characters.')),
+                  const SnackBar(
+                    content: Text('Password must be at least 6 characters.'),
+                  ),
                 );
               }
             },

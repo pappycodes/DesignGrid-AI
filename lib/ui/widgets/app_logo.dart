@@ -6,18 +6,14 @@ class AppLogo extends StatelessWidget {
   final bool showText;
   final Color? color;
 
-  const AppLogo({
-    super.key,
-    this.size = 32,
-    this.showText = true,
-    this.color,
-  });
+  const AppLogo({super.key, this.size = 32, this.showText = true, this.color});
 
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final textColor = color ?? (isDark ? Colors.white : AppColors.textPrimaryLight);
-    
+    final textColor =
+        color ?? (isDark ? Colors.white : AppColors.textPrimaryLight);
+
     return FittedBox(
       fit: BoxFit.scaleDown,
       child: Row(
@@ -31,16 +27,25 @@ class AppLogo extends StatelessWidget {
               borderRadius: BorderRadius.circular(size * 0.3),
               boxShadow: [
                 BoxShadow(
-                  color: AppColors.primaryAmber.withOpacity(0.3),
+                  color: AppColors.primaryAmber.withValues(alpha: 0.3),
                   blurRadius: 10,
                   offset: const Offset(0, 4),
                 ),
               ],
             ),
-            child: Icon(
-              Icons.grid_view_rounded,
-              color: Colors.black,
-              size: size * 0.6,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(size * 0.3),
+              child: Image.asset(
+                'assets/images/logo/app_logo.png',
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) {
+                  return Icon(
+                    Icons.grid_view_rounded,
+                    color: Colors.black,
+                    size: size * 0.6,
+                  );
+                },
+              ),
             ),
           ),
           if (showText) ...[

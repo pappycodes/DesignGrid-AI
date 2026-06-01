@@ -14,7 +14,8 @@ class ProjectsPage extends StatefulWidget {
   State<ProjectsPage> createState() => _ProjectsPageState();
 }
 
-class _ProjectsPageState extends State<ProjectsPage> with SingleTickerProviderStateMixin {
+class _ProjectsPageState extends State<ProjectsPage>
+    with SingleTickerProviderStateMixin {
   late TabController _tabController;
 
   @override
@@ -35,7 +36,10 @@ class _ProjectsPageState extends State<ProjectsPage> with SingleTickerProviderSt
       builder: (context, state) {
         return Scaffold(
           appBar: AppBar(
-            title: const Text('My Projects', style: TextStyle(fontWeight: FontWeight.bold)),
+            title: const Text(
+              'My Projects',
+              style: TextStyle(fontWeight: FontWeight.bold),
+            ),
             backgroundColor: Colors.transparent,
             elevation: 0,
             bottom: TabBar(
@@ -44,7 +48,10 @@ class _ProjectsPageState extends State<ProjectsPage> with SingleTickerProviderSt
               indicatorWeight: 3,
               labelColor: Colors.white,
               unselectedLabelColor: AppColors.textSecondary,
-              labelStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+              labelStyle: const TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: 16,
+              ),
               tabs: const [
                 Tab(text: 'My Projects'),
                 Tab(text: 'Saved'),
@@ -56,7 +63,10 @@ class _ProjectsPageState extends State<ProjectsPage> with SingleTickerProviderSt
             children: [
               if (state.errorMessage != null)
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 24,
+                    vertical: 8,
+                  ),
                   child: AppWarningBox(message: state.errorMessage!),
                 ),
               Expanded(
@@ -82,9 +92,16 @@ class _ProjectsPageState extends State<ProjectsPage> with SingleTickerProviderSt
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.folder_open_outlined, size: 64, color: AppColors.textSecondary.withOpacity(0.3)),
+            Icon(
+              Icons.folder_open_outlined,
+              size: 64,
+              color: AppColors.textSecondary.withValues(alpha: 0.3),
+            ),
             const SizedBox(height: 16),
-            Text('No projects found', style: TextStyle(color: AppColors.textSecondary)),
+            Text(
+              'No projects found',
+              style: TextStyle(color: AppColors.textSecondary),
+            ),
           ],
         ),
       );
@@ -125,7 +142,7 @@ class _ProjectCard extends StatelessWidget {
               borderRadius: BorderRadius.circular(16),
               image: project.previewUrl.isNotEmpty
                   ? DecorationImage(
-                      image: isAsset 
+                      image: isAsset
                           ? AssetImage(project.previewUrl) as ImageProvider
                           : NetworkImage(project.previewUrl),
                       fit: BoxFit.cover,
@@ -134,7 +151,7 @@ class _ProjectCard extends StatelessWidget {
                   : null,
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.2),
+                  color: Colors.black.withValues(alpha: 0.2),
                   blurRadius: 10,
                   offset: const Offset(0, 4),
                 ),
@@ -146,7 +163,7 @@ class _ProjectCard extends StatelessWidget {
                   Center(
                     child: Icon(
                       Icons.image_outlined,
-                      color: AppColors.textSecondary.withOpacity(0.1),
+                      color: AppColors.textSecondary.withValues(alpha: 0.1),
                       size: 48,
                     ),
                   ),
@@ -159,13 +176,19 @@ class _ProjectCard extends StatelessWidget {
                     children: [
                       Text(
                         project.title,
-                        style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+                        style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 14,
+                        ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
                       Text(
                         project.type,
-                        style: TextStyle(color: AppColors.textSecondary, fontSize: 10),
+                        style: TextStyle(
+                          color: AppColors.textSecondary,
+                          fontSize: 10,
+                        ),
                       ),
                     ],
                   ),
@@ -184,10 +207,19 @@ class _ProjectCard extends StatelessWidget {
                   onPressed: () {},
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.primaryAmber,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
                     padding: EdgeInsets.zero,
                   ),
-                  child: const Text('Open', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.black)),
+                  child: const Text(
+                    'Open',
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black,
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -196,13 +228,24 @@ class _ProjectCard extends StatelessWidget {
               child: SizedBox(
                 height: 36,
                 child: OutlinedButton(
-                  onPressed: () => context.read<ProjectsBloc>().add(DeleteProjectEvent(project.id)),
+                  onPressed: () => context.read<ProjectsBloc>().add(
+                    DeleteProjectEvent(project.id),
+                  ),
                   style: OutlinedButton.styleFrom(
                     side: const BorderSide(color: AppColors.error),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
                     padding: EdgeInsets.zero,
                   ),
-                  child: const Text('Delete', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.error)),
+                  child: const Text(
+                    'Delete',
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.error,
+                    ),
+                  ),
                 ),
               ),
             ),

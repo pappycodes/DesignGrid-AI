@@ -23,7 +23,7 @@ class _HomePageState extends State<HomePage> {
   final List<Map<String, String>> _projects = [
     {
       'title': 'Luxury Floral wedding Invitation',
-      'image': 'assets/templates/inspiration/wedding_invitation.jpg',
+      'image': 'assets/templates/inspiration/wedding_invititation.jpg',
     },
     {
       'title': 'Retro neo poster',
@@ -31,7 +31,7 @@ class _HomePageState extends State<HomePage> {
     },
     {
       'title': 'Minimal corporate business card',
-      'image': 'assets/templates/inspiration/business_card_mockup.jpg',
+      'image': 'assets/templates/inspiration/business_card.jpg',
     },
   ];
 
@@ -101,23 +101,29 @@ class _HomePageState extends State<HomePage> {
                     context: context,
                     builder: (context) => AlertDialog(
                       title: const Text('DesignGrid PRO'),
-                      content: const Text('Unlock unlimited AI generation, premium templates, and cloud sync. Coming soon!'),
+                      content: const Text(
+                          'Unlock unlimited AI generation, premium templates, and cloud sync. Coming soon!'),
                       actions: [
-                        TextButton(onPressed: () => Navigator.pop(context), child: const Text('Awesome')),
+                        TextButton(
+                            onPressed: () => Navigator.pop(context),
+                            child: const Text('Awesome')),
                       ],
                     ),
                   );
                 },
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   decoration: BoxDecoration(
-                    color: AppColors.primaryAmber.withOpacity(0.1),
+                    color: AppColors.primaryAmber.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: AppColors.primaryAmber.withOpacity(0.3)),
+                    border: Border.all(
+                        color: AppColors.primaryAmber.withValues(alpha: 0.3)),
                   ),
                   child: const Row(
                     children: [
-                      Icon(Icons.workspace_premium, color: AppColors.primaryAmber, size: 16),
+                      Icon(Icons.workspace_premium,
+                          color: AppColors.primaryAmber, size: 16),
                       SizedBox(width: 4),
                       Text(
                         'PRO',
@@ -139,14 +145,25 @@ class _HomePageState extends State<HomePage> {
             decoration: BoxDecoration(
               color: theme.colorScheme.surface,
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: isDark ? Colors.white.withOpacity(0.05) : Colors.black.withOpacity(0.05)),
+              border: Border.all(
+                  color: isDark
+                      ? Colors.white.withValues(alpha: 0.05)
+                      : Colors.black.withValues(alpha: 0.05)),
             ),
             child: TextField(
-              onChanged: (val) => context.read<ProjectsBloc>().add(SearchProjectsEvent(val)),
+              onChanged: (val) =>
+                  context.read<ProjectsBloc>().add(SearchProjectsEvent(val)),
               decoration: InputDecoration(
-                icon: Icon(Icons.search, color: isDark ? AppColors.textSecondary : AppColors.textSecondaryLight, size: 20),
+                icon: Icon(Icons.search,
+                    color: isDark
+                        ? AppColors.textSecondary
+                        : AppColors.textSecondaryLight,
+                    size: 20),
                 hintText: 'Search projects...',
-                hintStyle: TextStyle(color: isDark ? AppColors.textSecondary : AppColors.textSecondaryLight),
+                hintStyle: TextStyle(
+                    color: isDark
+                        ? AppColors.textSecondary
+                        : AppColors.textSecondaryLight),
                 border: InputBorder.none,
               ),
             ),
@@ -185,7 +202,7 @@ class _HomePageState extends State<HomePage> {
                       borderRadius: BorderRadius.circular(24),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withOpacity(0.5),
+                          color: Colors.black.withValues(alpha: 0.5),
                           blurRadius: 15,
                           offset: const Offset(0, 10),
                         ),
@@ -205,7 +222,8 @@ class _HomePageState extends State<HomePage> {
                                   child: Center(
                                     child: Icon(
                                       Icons.image_not_supported_outlined,
-                                      color: AppColors.textSecondary.withOpacity(0.2),
+                                      color:
+                                          AppColors.textSecondary.withValues(alpha: 0.2),
                                       size: 48,
                                     ),
                                   ),
@@ -221,7 +239,7 @@ class _HomePageState extends State<HomePage> {
                                   end: Alignment.bottomCenter,
                                   colors: [
                                     Colors.transparent,
-                                    Colors.black.withOpacity(0.8),
+                                    Colors.black.withValues(alpha: 0.8),
                                   ],
                                 ),
                               ),
@@ -262,7 +280,9 @@ class _HomePageState extends State<HomePage> {
           height: 6,
           width: _currentPage == index ? 24 : 6,
           decoration: BoxDecoration(
-            color: _currentPage == index ? AppColors.primaryAmber : AppColors.surface,
+            color: _currentPage == index
+                ? AppColors.primaryAmber
+                : AppColors.surface,
             borderRadius: BorderRadius.circular(3),
           ),
         );
@@ -329,7 +349,7 @@ class _QuickActionTile extends StatelessWidget {
         decoration: BoxDecoration(
           color: AppColors.surface,
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: Colors.white.withOpacity(0.05)),
+          border: Border.all(color: Colors.white.withValues(alpha: 0.05)),
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,

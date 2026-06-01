@@ -5,10 +5,7 @@ import '../../core/theme/app_colors.dart';
 import '../../logic/auth/auth_bloc.dart';
 
 class AppShell extends StatelessWidget {
-  const AppShell({
-    required this.navigationShell,
-    super.key,
-  });
+  const AppShell({required this.navigationShell, super.key});
 
   final StatefulNavigationShell navigationShell;
 
@@ -20,33 +17,32 @@ class AppShell extends StatelessWidget {
     return Scaffold(
       body: navigationShell,
       extendBody: true,
-      bottomNavigationBar: showNav ? _StyledFloatingDock(
-        currentIndex: navigationShell.currentIndex,
-        onTap: (index) {
-          if (index == 0) {
-            navigationShell.goBranch(0, initialLocation: true);
-            return;
-          }
+      bottomNavigationBar: showNav
+          ? _StyledFloatingDock(
+              currentIndex: navigationShell.currentIndex,
+              onTap: (index) {
+                if (index == 0) {
+                  navigationShell.goBranch(0, initialLocation: true);
+                  return;
+                }
 
-          if (context.read<AuthBloc>().state.isAuthenticated) {
-            navigationShell.goBranch(
-              index,
-              initialLocation: index == navigationShell.currentIndex,
-            );
-          } else {
-            context.push('/welcome');
-          }
-        },
-      ) : null,
+                if (context.read<AuthBloc>().state.isAuthenticated) {
+                  navigationShell.goBranch(
+                    index,
+                    initialLocation: index == navigationShell.currentIndex,
+                  );
+                } else {
+                  context.push('/welcome');
+                }
+              },
+            )
+          : null,
     );
   }
 }
 
 class _StyledFloatingDock extends StatelessWidget {
-  const _StyledFloatingDock({
-    required this.currentIndex,
-    required this.onTap,
-  });
+  const _StyledFloatingDock({required this.currentIndex, required this.onTap});
 
   final int currentIndex;
   final ValueChanged<int> onTap;
@@ -55,20 +51,22 @@ class _StyledFloatingDock extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
-    
+
     return Container(
       margin: const EdgeInsets.fromLTRB(24, 0, 24, 32),
       height: 72,
       decoration: BoxDecoration(
-        color: theme.colorScheme.surface.withOpacity(0.9),
+        color: theme.colorScheme.surface.withValues(alpha: 0.9),
         borderRadius: BorderRadius.circular(36),
         border: Border.all(
-          color: isDark ? Colors.white.withOpacity(0.1) : Colors.black.withOpacity(0.1),
+          color: isDark
+              ? Colors.white.withValues(alpha: 0.1)
+              : Colors.black.withValues(alpha: 0.1),
           width: 1,
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(isDark ? 0.4 : 0.1),
+            color: Colors.black.withValues(alpha: isDark ? 0.4 : 0.1),
             blurRadius: 20,
             offset: const Offset(0, 10),
           ),
@@ -131,10 +129,12 @@ class _NavItem extends StatelessWidget {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final activeColor = AppColors.primaryAmber;
-    final inactiveColor = isDark ? AppColors.textSecondary : AppColors.textSecondaryLight;
-    
+    final inactiveColor = isDark
+        ? AppColors.textSecondary
+        : AppColors.textSecondaryLight;
+
     final color = isActive ? activeColor : inactiveColor;
-    
+
     return GestureDetector(
       onTap: onTap,
       behavior: HitTestBehavior.opaque,
@@ -145,14 +145,12 @@ class _NavItem extends StatelessWidget {
             duration: const Duration(milliseconds: 200),
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: isActive ? activeColor.withOpacity(0.1) : Colors.transparent,
+              color: isActive
+                  ? activeColor.withValues(alpha: 0.1)
+                  : Colors.transparent,
               shape: BoxShape.circle,
             ),
-            child: Icon(
-              isActive ? activeIcon : icon,
-              color: color,
-              size: 26,
-            ),
+            child: Icon(isActive ? activeIcon : icon, color: color, size: 26),
           ),
           const SizedBox(height: 2),
           Text(
