@@ -1,4 +1,4 @@
-package com.designgrid.designgrid_ai
+package com.designgrid.DesignGrid.AI
 
 import io.flutter.embedding.android.FlutterActivity
 

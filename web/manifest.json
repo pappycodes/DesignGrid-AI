@@ -1,6 +1,6 @@
 {
-    "name": "designgrid_ai",
-    "short_name": "designgrid_ai",
+    "name": "DesignGrid.AI",
+    "short_name": "DesignGrid.AI",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

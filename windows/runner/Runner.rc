@@ -90,12 +90,12 @@ BEGIN
         BLOCK "040904e4"
         BEGIN
             VALUE "CompanyName", "com.designgrid" "\0"
-            VALUE "FileDescription", "designgrid_ai" "\0"
+            VALUE "FileDescription", "DesignGrid.AI" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "designgrid_ai" "\0"
+            VALUE "InternalName", "DesignGrid.AI" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2026 com.designgrid. All rights reserved." "\0"
-            VALUE "OriginalFilename", "designgrid_ai.exe" "\0"
-            VALUE "ProductName", "designgrid_ai" "\0"
+            VALUE "OriginalFilename", "DesignGrid.AI.exe" "\0"
+            VALUE "ProductName", "DesignGrid.AI" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

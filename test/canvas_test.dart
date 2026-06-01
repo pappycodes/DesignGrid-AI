@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:designgrid_ai/logic/canvas/canvas_bloc.dart';
-import 'package:designgrid_ai/logic/canvas/canvas_event.dart';
-import 'package:designgrid_ai/logic/canvas/canvas_state.dart';
-import 'package:designgrid_ai/data/models/canvas_layer.dart';
+import 'package:DesignGrid.AI/logic/canvas/canvas_bloc.dart';
+import 'package:DesignGrid.AI/logic/canvas/canvas_event.dart';
+import 'package:DesignGrid.AI/logic/canvas/canvas_state.dart';
+import 'package:DesignGrid.AI/data/models/canvas_layer.dart';
 
 void main() {
   group('CanvasBloc Tests', () {
@@ -23,13 +23,23 @@ void main() {
 
     test('ToggleEditorModeEvent switches modes', () {
       canvasBloc.add(ToggleEditorModeEvent());
-      expectLater(canvasBloc.stream, emits(const CanvasState(mode: EditorMode.manual)));
+      expectLater(
+        canvasBloc.stream,
+        emits(const CanvasState(mode: EditorMode.manual)),
+      );
     });
 
     test('AddLayerEvent adds a layer', () {
-      const layer = CanvasLayer(id: '1', type: LayerType.text, content: 'Hello');
+      const layer = CanvasLayer(
+        id: '1',
+        type: LayerType.text,
+        content: 'Hello',
+      );
       canvasBloc.add(AddLayerEvent(layer));
-      expectLater(canvasBloc.stream, emits(const CanvasState(layers: [layer], mode: EditorMode.aiCoPilot)));
+      expectLater(
+        canvasBloc.stream,
+        emits(const CanvasState(layers: [layer], mode: EditorMode.aiCoPilot)),
+      );
     });
   });
 }
