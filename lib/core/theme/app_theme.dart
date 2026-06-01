@@ -22,7 +22,6 @@ class AppTheme {
         primary: AppColors.primaryAmber,
         secondary: AppColors.accentAmber,
         surface: AppColors.surface,
-        background: AppColors.background,
         error: AppColors.error,
       ),
       textTheme: _getTextTheme(base).apply(

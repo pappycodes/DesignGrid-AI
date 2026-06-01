@@ -237,6 +237,7 @@ class _StudioPageState extends State<StudioPage> {
                       'assets/templates/inspiration/sample_ref.jpg',
                       width: double.infinity,
                       fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) => _buildPlaceholder(),
                     ),
                   ),
                   Positioned(
@@ -250,15 +251,19 @@ class _StudioPageState extends State<StudioPage> {
                   ),
                 ],
               )
-            : Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(Icons.add_photo_alternate_outlined, color: AppColors.textSecondary, size: 32),
-                  const SizedBox(height: 8),
-                  Text('Tap to upload reference image', style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
-                ],
-              ),
+            : _buildPlaceholder(),
       ),
+    );
+  }
+
+  Widget _buildPlaceholder() {
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Icon(Icons.add_photo_alternate_outlined, color: AppColors.textSecondary, size: 32),
+        const SizedBox(height: 8),
+        Text('Tap to upload reference image', style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
+      ],
     );
   }
 

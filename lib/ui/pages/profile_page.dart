@@ -246,7 +246,7 @@ class ProfilePage extends StatelessWidget {
             if (hasSwitch)
               CupertinoSwitch(
                 value: switchValue,
-                activeColor: AppColors.primaryAmber,
+                activeTrackColor: AppColors.primaryAmber,
                 onChanged: onChanged ?? (val) {},
               )
             else

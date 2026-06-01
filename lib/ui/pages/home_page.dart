@@ -199,6 +199,18 @@ class _HomePageState extends State<HomePage> {
                             child: Image.asset(
                               _projects[index]['image']!,
                               fit: BoxFit.cover,
+                              errorBuilder: (context, error, stackTrace) {
+                                return Container(
+                                  color: AppColors.surface,
+                                  child: Center(
+                                    child: Icon(
+                                      Icons.image_not_supported_outlined,
+                                      color: AppColors.textSecondary.withOpacity(0.2),
+                                      size: 48,
+                                    ),
+                                  ),
+                                );
+                              },
                             ),
                           ),
                           Positioned.fill(
